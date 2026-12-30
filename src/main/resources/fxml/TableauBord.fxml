@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Tableau de bord : indicateurs, graphique, activité récente et prochains matchs. -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tournapro.controleurs.TableauBordControleur"
+            fitToWidth="true" styleClass="page-defilante">
+    <VBox spacing="20" styleClass="page">
+
+        <!-- En-tête -->
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Tableau de bord" styleClass="page-titre"/>
+                <Label fx:id="dateDuJour" styleClass="page-sous-titre"/>
+            </VBox>
+            <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+        </HBox>
+
+        <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+
+        <!-- Indicateurs -->
+        <HBox spacing="16">
+            <VBox styleClass="carte indicateur" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="TOTAL TOURNOIS" styleClass="libelle-indicateur"/>
+                <Label fx:id="valeurTournois" text="-" styleClass="valeur-indicateur"/>
+                <Label fx:id="detailTournois" styleClass="detail-indicateur"/>
+            </VBox>
+            <VBox styleClass="carte indicateur" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="TOURNOIS ACTIFS" styleClass="libelle-indicateur"/>
+                <Label fx:id="valeurActifs" text="-" styleClass="valeur-indicateur"/>
+                <Label fx:id="detailActifs" styleClass="detail-indicateur"/>
+            </VBox>
+            <VBox styleClass="carte indicateur" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="TOTAL PARTICIPANTS" styleClass="libelle-indicateur"/>
+                <Label fx:id="valeurJoueurs" text="-" styleClass="valeur-indicateur"/>
+                <Label fx:id="detailJoueurs" styleClass="detail-indicateur"/>
+            </VBox>
+            <VBox styleClass="carte indicateur" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="MATCHS TERMINÉS" styleClass="libelle-indicateur"/>
+                <Label fx:id="valeurMatchsValides" text="-" styleClass="valeur-indicateur"/>
+                <Label fx:id="detailMatchsValides" styleClass="detail-indicateur"/>
+            </VBox>
+            <VBox styleClass="carte indicateur" HBox.hgrow="ALWAYS" spacing="6">
+                <Label text="MATCHS À VENIR" styleClass="libelle-indicateur"/>
+                <Label fx:id="valeurMatchsAVenir" text="-" styleClass="valeur-indicateur"/>
+                <Label fx:id="detailMatchsAVenir" styleClass="detail-indicateur"/>
+            </VBox>
+        </HBox>
+
+        <!-- Graphique et activité récente -->
+        <HBox spacing="16">
+            <VBox styleClass="carte" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Répartition des tournois par discipline" styleClass="carte-titre"/>
+                <Label text="Nombre de tournois enregistrés par sport" styleClass="carte-sous-titre"/>
+                <BarChart fx:id="graphiqueSports" legendVisible="false" animated="false" prefHeight="280">
+                    <xAxis>
+                        <CategoryAxis fx:id="axeSports"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="axeNombre" minorTickVisible="false" tickLabelFill="#6B7280"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+            <VBox styleClass="carte" spacing="10" prefWidth="360">
+                <Label text="Activité récente" styleClass="carte-titre"/>
+                <Label text="Derniers scores validés" styleClass="carte-sous-titre"/>
+                <VBox fx:id="listeActivite" spacing="12"/>
+            </VBox>
+        </HBox>
+
+        <!-- Prochains matchs -->
+        <VBox styleClass="carte" spacing="12">
+            <Label text="Prochains matchs programmés" styleClass="carte-titre"/>
+            <TableView fx:id="tableMatchs" prefHeight="230">
+                <columns>
+                    <TableColumn fx:id="colCode" text="CODE" prefWidth="90"/>
+                    <TableColumn fx:id="colRencontre" text="RENCONTRE" prefWidth="320"/>
+                    <TableColumn fx:id="colTournoi" text="TOURNOI" prefWidth="260"/>
+                    <TableColumn fx:id="colHoraire" text="HORAIRE" prefWidth="150"/>
+                    <TableColumn fx:id="colTerrain" text="TERRAIN" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

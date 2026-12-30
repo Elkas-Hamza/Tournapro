@@ -1,0 +1,291 @@
+/*
+ * Feuille de style de TournaPro.
+ * Couleurs reprises des maquettes Stitch : menu bleu nuit, accent vert, fond gris clair.
+ */
+
+/* ----- Structure générale ----- */
+.racine {
+    -fx-background-color: #F3F5F7;
+}
+
+.zone-centrale {
+    -fx-background-color: #F3F5F7;
+}
+
+.page-defilante {
+    -fx-background: #F3F5F7;
+    -fx-background-color: #F3F5F7;
+    -fx-border-color: transparent;
+}
+
+.page {
+    -fx-padding: 28 32 32 32;
+    -fx-background-color: #F3F5F7;
+}
+
+/* ----- Menu latéral ----- */
+.menu-lateral {
+    -fx-background-color: #0F1B2D;
+    -fx-pref-width: 230;
+    -fx-padding: 22 14 22 14;
+}
+
+.logo-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.bouton-menu {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 9 14 9 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.bouton-menu:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: white;
+}
+
+.bouton-menu-actif,
+.bouton-menu-actif:hover {
+    -fx-background-color: #1E6B4F;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ----- Titres ----- */
+.page-titre {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.page-sous-titre {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B7280;
+}
+
+/* ----- Cartes ----- */
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-color: #E3E7EC;
+    -fx-border-radius: 12;
+    -fx-padding: 18 20 18 20;
+}
+
+.carte-titre {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.carte-sous-titre {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6B7280;
+}
+
+/* ----- Indicateurs (chiffres clés) ----- */
+.libelle-indicateur {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B7280;
+}
+
+.valeur-indicateur {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.detail-indicateur {
+    -fx-font-size: 12px;
+    -fx-text-fill: #1E6B4F;
+}
+
+/* ----- Activité récente ----- */
+.activite-titre {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.activite-detail {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6B7280;
+}
+
+/* ----- Boutons et messages ----- */
+.bouton-principal {
+    -fx-background-color: #1E6B4F;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.bouton-principal:hover {
+    -fx-background-color: #185A42;
+}
+
+.message-erreur {
+    -fx-text-fill: #B91C1C;
+    -fx-font-size: 13px;
+    -fx-background-color: #FEE2E2;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+
+/* ----- Tableaux ----- */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F9FAFB;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B7280;
+}
+
+.table-view .table-cell {
+    -fx-font-size: 13px;
+    -fx-text-fill: #111827;
+}
+
+/* ----- Boutons secondaires, danger et lien ----- */
+.bouton-secondaire {
+    -fx-background-color: white;
+    -fx-text-fill: #1E6B4F;
+    -fx-font-weight: bold;
+    -fx-border-color: #1E6B4F;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.bouton-secondaire:hover {
+    -fx-background-color: #E8F3EE;
+}
+
+.bouton-danger {
+    -fx-background-color: white;
+    -fx-text-fill: #B91C1C;
+    -fx-font-weight: bold;
+    -fx-border-color: #B91C1C;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.bouton-danger:hover {
+    -fx-background-color: #FEE2E2;
+}
+
+.bouton-lien {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1E6B4F;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.bandeau-succes {
+    -fx-background-color: #E8F6EF;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-text-fill: #14532D;
+}
+
+.bandeau-succes .label {
+    -fx-text-fill: #14532D;
+    -fx-font-size: 13px;
+}
+
+/* ----- Badges de statut ----- */
+.badge {
+    -fx-background-radius: 10;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F2937;
+    -fx-background-color: #E5E7EB;
+}
+
+.badge-vert {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #166534;
+}
+
+.badge-bleu {
+    -fx-background-color: #DBEAFE;
+    -fx-text-fill: #1E40AF;
+}
+
+.badge-gris {
+    -fx-background-color: #E5E7EB;
+    -fx-text-fill: #374151;
+}
+
+.badge-orange {
+    -fx-background-color: #FFEDD5;
+    -fx-text-fill: #9A3412;
+}
+
+/* ----- Arbre à élimination directe ----- */
+.arbre-titre-tour {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B7280;
+}
+
+.arbre-match {
+    -fx-background-color: #F9FAFB;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10 8 10;
+    -fx-min-width: 210;
+}
+
+.arbre-ligne {
+    -fx-padding: 4 0 4 0;
+}
+
+.arbre-score {
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.arbre-gagnant {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E6B4F;
+}
+
+.arbre-attente {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-style: italic;
+}
+
+.arbre-vainqueur {
+    -fx-background-color: #1E6B4F;
+    -fx-background-radius: 10;
+    -fx-padding: 14 18 14 18;
+}
+
+.arbre-vainqueur-nom {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}

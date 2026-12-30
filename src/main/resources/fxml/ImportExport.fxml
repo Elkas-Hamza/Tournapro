@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Imports CSV (séparateur « ; », UTF-8), exports CSV et TXT, journal des opérations. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tournapro.controleurs.ImportExportControleur"
+      styleClass="page" spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Import / Export" styleClass="page-titre"/>
+            <Label text="Fichiers CSV séparés par « ; » et encodés en UTF-8, rapports TXT et journal des opérations." styleClass="page-sous-titre"/>
+        </VBox>
+        <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="page-defilante">
+        <VBox spacing="16">
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox styleClass="carte" spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Importer des joueurs" styleClass="carte-titre"/>
+                    <Label text="En-tête : nom;prenom;licence;sport (colonnes facultatives : club;courriel;telephone). Les lignes invalides sont ignorées et signalées." styleClass="carte-sous-titre" wrapText="true"/>
+                    <Button text="Choisir un fichier de joueurs" onAction="#importerJoueurs" styleClass="bouton-principal"/>
+                </VBox>
+
+                <VBox styleClass="carte" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Importer des équipes" styleClass="carte-titre"/>
+                    <Label text="En-tête : code;nom;capitaine;club. Le capitaine est le numéro de licence d'un joueur déjà importé." styleClass="carte-sous-titre" wrapText="true"/>
+                    <Button text="Choisir un fichier d'équipes" onAction="#importerEquipes" styleClass="bouton-principal"/>
+                </VBox>
+
+                <VBox styleClass="carte" spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Exporter les matchs" styleClass="carte-titre"/>
+                    <Label text="Tous les matchs avec leurs scores, horaires et statuts, au format CSV." styleClass="carte-sous-titre" wrapText="true"/>
+                    <Button text="Exporter les matchs en CSV" onAction="#exporterMatchs" styleClass="bouton-principal"/>
+                </VBox>
+
+                <VBox styleClass="carte" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Tournoi à exporter" styleClass="carte-titre"/>
+                    <ComboBox fx:id="choixTournoi" maxWidth="Infinity" promptText="Choisir un tournoi"/>
+                    <HBox spacing="8">
+                        <Button text="Rapport TXT" onAction="#exporterRapport" styleClass="bouton-principal"/>
+                        <Button text="Classement CSV" onAction="#exporterClassement" styleClass="bouton-secondaire"/>
+                    </HBox>
+                </VBox>
+            </GridPane>
+
+            <VBox styleClass="carte" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Journal des opérations" styleClass="carte-titre" HBox.hgrow="ALWAYS"/>
+                    <Button text="Actualiser" onAction="#actualiserJournal" styleClass="bouton-secondaire"/>
+                </HBox>
+                <TextArea fx:id="journal" editable="false" wrapText="false" prefRowCount="10"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

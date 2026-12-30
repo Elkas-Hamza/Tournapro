@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Palmarès des tournois terminés : vainqueurs, finalistes et classement final. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tournapro.controleurs.HistoriqueControleur"
+      styleClass="page" spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Historique" styleClass="page-titre"/>
+            <Label text="Palmarès des tournois terminés, du plus récent au plus ancien." styleClass="page-sous-titre"/>
+        </VBox>
+        <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="champRecherche" promptText="Nom du tournoi ou vainqueur..." prefWidth="340"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="compteur" styleClass="page-sous-titre"/>
+    </HBox>
+
+    <VBox styleClass="carte" spacing="10" VBox.vgrow="ALWAYS">
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+<placeholder><Label text="Aucun tournoi terminé pour le moment."/></placeholder>
+            <columns>
+                <TableColumn fx:id="colCode" text="CODE" prefWidth="110"/>
+                <TableColumn fx:id="colNom" text="TOURNOI" prefWidth="300"/>
+                <TableColumn fx:id="colSport" text="DISCIPLINE" prefWidth="150"/>
+                <TableColumn fx:id="colCloture" text="CLÔTURE" prefWidth="120"/>
+                <TableColumn fx:id="colVainqueur" text="VAINQUEUR" prefWidth="220"/>
+                <TableColumn fx:id="colFinaliste" text="FINALISTE" prefWidth="220"/>
+            </columns>
+        </TableView>
+        <Label fx:id="classementDetail" styleClass="activite-detail" wrapText="true"/>
+    </VBox>
+</VBox>

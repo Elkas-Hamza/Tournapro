@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Fiche d'un tournoi : navigation par onglets entre informations, participants, matchs et résultats. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tournapro.controleurs.TournoiDetailControleur"
+      styleClass="page" spacing="16">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Button text="← Retour aux tournois" onAction="#retour" styleClass="bouton-secondaire"/>
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label fx:id="titre" styleClass="page-titre"/>
+            <Label fx:id="sousTitre" styleClass="page-sous-titre"/>
+        </VBox>
+        <Label fx:id="statut" styleClass="badge"/>
+        <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+
+    <TabPane fx:id="onglets" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+        <!-- Vue d'ensemble -->
+        <Tab text="Informations">
+            <VBox spacing="16" styleClass="page">
+                <VBox styleClass="carte" spacing="10">
+                    <Label text="Informations du tournoi" styleClass="carte-titre"/>
+                    <HBox spacing="8"><Label text="Discipline : " styleClass="activite-detail"/><Label fx:id="infoSport"/></HBox>
+                    <HBox spacing="8"><Label text="Format : " styleClass="activite-detail"/><Label fx:id="infoFormat"/></HBox>
+                    <HBox spacing="8"><Label text="Participation : " styleClass="activite-detail"/><Label fx:id="infoParticipation"/></HBox>
+                    <HBox spacing="8"><Label text="Période : " styleClass="activite-detail"/><Label fx:id="infoPeriode"/></HBox>
+                    <HBox spacing="8"><Label text="Lieu : " styleClass="activite-detail"/><Label fx:id="infoLieu"/></HBox>
+                    <HBox spacing="8"><Label text="Description : " styleClass="activite-detail"/><Label fx:id="infoDescription" wrapText="true"/></HBox>
+                </VBox>
+                <VBox styleClass="carte" spacing="10">
+                    <Label text="Avancement" styleClass="carte-titre"/>
+                    <HBox spacing="12">
+                        <Label fx:id="avancementParticipants" styleClass="valeur-indicateur"/>
+                        <Label text="participants inscrits" styleClass="page-sous-titre"/>
+                    </HBox>
+                    <HBox spacing="12">
+                        <Label fx:id="avancementMatchs" styleClass="valeur-indicateur"/>
+                        <Label text="matchs validés" styleClass="page-sous-titre"/>
+                    </HBox>
+                    <ProgressBar fx:id="barreAvancement" maxWidth="Infinity" progress="0"/>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <!-- Participants inscrits -->
+        <Tab text="Participants">
+            <VBox spacing="12" styleClass="page">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Participants inscrits" styleClass="carte-titre" HBox.hgrow="ALWAYS"/>
+                    <Button text="Inscrire un participant" onAction="#inscrire" styleClass="bouton-principal"/>
+                    <Button text="Désinscrire" onAction="#desinscrire" styleClass="bouton-danger"/>
+                </HBox>
+                <TableView fx:id="tableInscrits" VBox.vgrow="ALWAYS">
+<placeholder><Label text="Aucun participant inscrit."/></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colInscritCode" text="CODE" prefWidth="140"/>
+                        <TableColumn fx:id="colInscritNom" text="PARTICIPANT" prefWidth="320"/>
+                        <TableColumn fx:id="colInscritType" text="TYPE" prefWidth="140"/>
+                        <TableColumn fx:id="colInscritDate" text="DATE D'INSCRIPTION" prefWidth="180"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Matchs -->
+        <Tab text="Matchs">
+            <VBox spacing="12" styleClass="page">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Matchs du tournoi" styleClass="carte-titre" HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="boutonGenerer" text="Générer les matchs" onAction="#genererMatchs" styleClass="bouton-principal"/>
+                    <Button text="Planifier un match" onAction="#planifier" styleClass="bouton-secondaire"/>
+                    <Button fx:id="boutonSaisir" text="Saisir le score" onAction="#saisirScore" styleClass="bouton-secondaire"/>
+                    <Button fx:id="boutonValider" text="Valider le résultat" onAction="#validerScore" styleClass="bouton-principal"/>
+                </HBox>
+                <TableView fx:id="tableMatchs" VBox.vgrow="ALWAYS">
+<placeholder><Label text="Aucun match. Utilisez « Générer les matchs » une fois les inscriptions closes."/></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colMatchCode" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colMatchPhase" text="PHASE" prefWidth="110"/>
+                        <TableColumn fx:id="colMatchRencontre" text="RENCONTRE" prefWidth="330"/>
+                        <TableColumn fx:id="colMatchHoraire" text="HORAIRE" prefWidth="150"/>
+                        <TableColumn fx:id="colMatchScore" text="SCORE" prefWidth="90"/>
+                        <TableColumn fx:id="colMatchStatut" text="STATUT" prefWidth="120"/>
+                        <TableColumn fx:id="colMatchVainqueur" text="VAINQUEUR" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Résultats : tableau ou classement selon le format -->
+        <Tab text="Résultats et classement">
+            <VBox spacing="12" styleClass="page" VBox.vgrow="ALWAYS">
+                <Label fx:id="titreResultats" styleClass="carte-titre"/>
+                <ScrollPane fx:id="zoneArbre" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="page-defilante"/>
+                <TableView fx:id="tableClassement" VBox.vgrow="ALWAYS">
+<placeholder><Label text="Le classement apparaît après la validation des premiers matchs."/></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colPos" text="POS." prefWidth="70"/>
+                        <TableColumn fx:id="colPart" text="ÉQUIPE / JOUEUR" prefWidth="300"/>
+                        <TableColumn fx:id="colJoues" text="JOUÉS" prefWidth="80"/>
+                        <TableColumn fx:id="colVict" text="VICTOIRES" prefWidth="100"/>
+                        <TableColumn fx:id="colNuls" text="NULS" prefWidth="80"/>
+                        <TableColumn fx:id="colDef" text="DÉFAITES" prefWidth="100"/>
+                        <TableColumn fx:id="colDiff" text="DIFF." prefWidth="80"/>
+                        <TableColumn fx:id="colPts" text="POINTS" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

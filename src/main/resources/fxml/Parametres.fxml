@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Paramètres : profil de l'administrateur, apparence et informations sur la base de données. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tournapro.controleurs.ParametresControleur"
+      styleClass="page" spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Paramètres" styleClass="page-titre"/>
+            <Label text="Profil de l'administrateur, apparence de l'application et base de données." styleClass="page-sous-titre"/>
+        </VBox>
+        <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+    <HBox fx:id="bandeauSucces" alignment="CENTER_LEFT" styleClass="bandeau-succes" managed="false" visible="false">
+        <Label fx:id="texteSucces" wrapText="true"/>
+    </HBox>
+
+    <VBox styleClass="carte" spacing="16" maxWidth="900">
+        <Label text="Profil administrateur" styleClass="carte-titre"/>
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="160"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Nom affiché" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="champNom" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Courriel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="champCourriel" promptText="admin@exemple.fr" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <VBox styleClass="carte" spacing="16" maxWidth="900">
+        <Label text="Apparence et langue" styleClass="carte-titre"/>
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="160"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Thème" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="choixTheme" prefWidth="260" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        </GridPane>
+        <Label text="Le thème s'applique immédiatement. Seul le français est disponible pour le moment." styleClass="carte-sous-titre" wrapText="true"/>
+    </VBox>
+
+    <VBox styleClass="carte" spacing="10" maxWidth="900">
+        <Label text="Base de données" styleClass="carte-titre"/>
+        <HBox spacing="8"><Label text="Connexion : " styleClass="activite-detail"/><Label fx:id="infoBase" wrapText="true"/></HBox>
+        <HBox spacing="8"><Label text="Utilisateur : " styleClass="activite-detail"/><Label fx:id="infoUtilisateur"/></HBox>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT" maxWidth="900">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Annuler les modifications" onAction="#annuler" styleClass="bouton-secondaire"/>
+        <Button text="Enregistrer" onAction="#enregistrer" styleClass="bouton-principal"/>
+    </HBox>
+</VBox>

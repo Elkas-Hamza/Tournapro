@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<!--
+    Configuration Hibernate de TournaPro.
+    La base est créée par sql/tournapro.sql : Hibernate ne modifie jamais le schéma
+    (hbm2ddl = validate) et vérifie seulement qu'il correspond aux entités.
+-->
+<hibernate-configuration>
+    <session-factory>
+        <!-- Connexion MySQL / MariaDB -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/tournapro?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Europe/Paris</property>
+        <property name="hibernate.connection.username">tournapro</property>
+        <property name="hibernate.connection.password">tournapro</property>
+
+        <!-- Dialecte SQL : serveur MariaDB 10.4 (XAMPP). Pour un MySQL 8, utiliser MySQLDialect. -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</property>
+
+        <!-- Comportement -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.format_sql">true</property>
+        <!-- Colonnes en snake_case : dateInscription -> date_inscription -->
+        <property name="hibernate.physical_naming_strategy">org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy</property>
+
+        <!-- Entités persistantes -->
+        <mapping class="com.tournapro.modeles.Participant"/>
+        <mapping class="com.tournapro.modeles.Joueur"/>
+        <mapping class="com.tournapro.modeles.Equipe"/>
+        <mapping class="com.tournapro.modeles.Tournoi"/>
+        <mapping class="com.tournapro.modeles.Inscription"/>
+        <mapping class="com.tournapro.modeles.Match"/>
+    </session-factory>
+</hibernate-configuration>

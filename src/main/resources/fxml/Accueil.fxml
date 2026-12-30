@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Cadre principal : menu latéral à gauche, page courante au centre. -->
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tournapro.controleurs.AccueilControleur"
+            styleClass="racine">
+    <left>
+        <VBox fx:id="menu" styleClass="menu-lateral" spacing="4">
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="logo-zone">
+                <Label text="TournaPro" styleClass="logo-titre"/>
+            </HBox>
+            <Region prefHeight="18"/>
+            <Button text="Tableau de bord" userData="tableau-bord" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Tournois" userData="tournois" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Participants" userData="participants" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Équipes" userData="equipes" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Matchs" userData="matchs" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Classements" userData="classements" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Statistiques" userData="statistiques" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Historique" userData="historique" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Import / Export" userData="import-export" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+            <Button text="Paramètres" userData="parametres" styleClass="bouton-menu" maxWidth="Infinity" onAction="#naviguer"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="zoneCentrale" styleClass="zone-centrale"/>
+    </center>
+</BorderPane>

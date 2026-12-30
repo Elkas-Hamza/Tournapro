@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Statistiques globales de l'application, calculées en SQL et présentées en graphiques. -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tournapro.controleurs.StatistiquesControleur"
+      styleClass="page" spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Statistiques" styleClass="page-titre"/>
+            <Label text="Répartition des tournois et des matchs, inscrits et équipes." styleClass="page-sous-titre"/>
+        </VBox>
+        <ProgressIndicator fx:id="chargement" prefWidth="24" prefHeight="24"/>
+    </HBox>
+
+    <Label fx:id="messageErreur" styleClass="message-erreur" wrapText="true" managed="false" visible="false"/>
+
+    <HBox spacing="16">
+        <VBox styleClass="carte" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="JOUEURS" styleClass="libelle-indicateur"/>
+            <Label fx:id="valeurJoueurs" styleClass="valeur-indicateur"/>
+        </VBox>
+        <VBox styleClass="carte" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="ÉQUIPES" styleClass="libelle-indicateur"/>
+            <Label fx:id="valeurEquipes" styleClass="valeur-indicateur"/>
+        </VBox>
+        <VBox styleClass="carte" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="TOURNOIS" styleClass="libelle-indicateur"/>
+            <Label fx:id="valeurTournois" styleClass="valeur-indicateur"/>
+        </VBox>
+        <VBox styleClass="carte" spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="MATCHS VALIDÉS" styleClass="libelle-indicateur"/>
+            <Label fx:id="valeurMatchsValides" styleClass="valeur-indicateur"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="carte" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Tournois par discipline" styleClass="carte-titre"/>
+            <PieChart fx:id="graphiqueSports" legendSide="RIGHT" VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <VBox styleClass="carte" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Matchs par statut" styleClass="carte-titre"/>
+            <BarChart fx:id="graphiqueMatchs" legendVisible="false" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis side="BOTTOM"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis side="LEFT"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+        <VBox styleClass="carte" spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Tournois par statut" styleClass="carte-titre"/>
+            <BarChart fx:id="graphiqueTournois" legendVisible="false" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis side="BOTTOM"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis side="LEFT"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+    </HBox>
+</VBox>
