@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Contient les informations et le détail d'un tournoi.
- */
+
 public class Tournoi {
 
     private String id;

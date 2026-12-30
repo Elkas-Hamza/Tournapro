@@ -3,12 +3,7 @@ package modele;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Classe abstraite commune aux joueurs et aux équipes.
- *
- * <p>Elle porte l'identité, le nom et la date d'inscription communs.
- * Les sous-classes doivent fournir leur nom d'affichage et leur type.</p>
- */
+
 public abstract class Participant implements Comparable<Participant> {
 
     private String id;
@@ -24,14 +19,10 @@ public abstract class Participant implements Comparable<Participant> {
         this.dateInscription = dateInscription;
     }
 
-    /**
-     * Retourne le nom à afficher pour ce participant.
-     */
+
     public abstract String getNomAffichage();
 
-    /**
-     * Retourne le type du participant : « INDIVIDUEL » ou « EQUIPE ».
-     */
+
     public abstract String getType();
 
     @Override

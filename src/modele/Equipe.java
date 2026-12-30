@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Représente une équipe, participant collectif.
- */
+
 public class Equipe extends Participant {
 
     private String code;
@@ -38,9 +36,6 @@ public class Equipe extends Participant {
         }
     }
 
-    /**
-     * Retourne le nom affichable de l'équipe, par exemple « Tigres [TIG] ».
-     */
     @Override
     public String getNomAffichage() {
         String base = getNom() == null ? "" : getNom().trim();

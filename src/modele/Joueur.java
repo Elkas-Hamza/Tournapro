@@ -2,9 +2,7 @@ package modele;
 
 import java.time.LocalDate;
 
-/**
- * Représente un joueur, participant individuel.
- */
+
 public class Joueur extends Participant {
 
     private String prenom;
@@ -23,10 +21,7 @@ public class Joueur extends Participant {
         this.dateNaissance = dateNaissance;
     }
 
-    /**
-     * Retourne le nom affichable du joueur, par exemple
-     * « alice (Alice A) ».
-     */
+
     @Override
     public String getNomAffichage() {
         String identite = ((getNom() == null ? "" : getNom().trim()) + " "

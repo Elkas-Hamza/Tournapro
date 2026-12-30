@@ -3,9 +3,7 @@ package modele;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Représente un match entre deux participants.
- */
+
 public class Match  {
 
     private String id;
@@ -34,19 +32,11 @@ public class Match  {
         this.datePrevue = datePrevue;
     }
 
-    /**
-     * Indique si les deux participants sont connus et si le match reste à jouer.
-     */
+
     public boolean estPrete() {
         return participant1 != null && participant2 != null && !termine;
     }
 
-    /**
-     * Enregistre le résultat du match.
-     *
-     * @param score1 score du participant 1, entre 0 et 999
-     * @param score2 score du participant 2, entre 0 et 999
-     */
     public void enregistrerResultat(int score1, int score2) {
         if (!estPrete()) {
             throw new IllegalStateException(
@@ -59,9 +49,7 @@ public class Match  {
         this.termine = true;
     }
 
-    /**
-     * Corrige le résultat d'un match déjà terminé.
-     */
+
     public void corrigerResultat(int score1, int score2) {
         if (!termine) {
             throw new IllegalStateException(
@@ -73,19 +61,14 @@ public class Match  {
         this.score2 = score2;
     }
 
-    /**
-     * Remet le match à jouer et efface le score.
-     */
+
     public void reinitialiser() {
         this.score1 = 0;
         this.score2 = 0;
         this.termine = false;
     }
 
-    /**
-     * Retourne le participant vainqueur, ou null si le match n'est pas
-     * terminé ou s'il est nul.
-     */
+
     public Participant getVainqueur() {
         if (!termine || score1 == score2) {
             return null;
@@ -93,10 +76,7 @@ public class Match  {
         return score1 > score2 ? participant1 : participant2;
     }
 
-    /**
-     * Retourne le participant perdant, ou null si le match n'est pas terminé
-     * ou s'il est nul.
-     */
+
     public Participant getPerdant() {
         Participant vainqueur = getVainqueur();
         if (vainqueur == null) {
@@ -113,9 +93,7 @@ public class Match  {
         return termine;
     }
 
-    /**
-     * Retourne « - » si le match n'est pas joué, sinon « 3 - 1 ».
-     */
+
     public String getScoreAffichage() {
         return termine ? score1 + " - " + score2 : "-";
     }
